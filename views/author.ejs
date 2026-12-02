@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+  <aside class="profile">
+    <div class="profile-top">
+      <img class="avatar" src="/doctor-portrait.png" alt="Doctor portrait">
+      <h3>Marcos</h3>
+      <p class="muted">Heart</p>
+      <div class="socials" aria-label="Social links">
+        <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="Twitter">♥</a><a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Dribbble">◉</a>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <div><span>Age:</span><b>24</b></div>
+      <div><span>Residence:</span><b>BD</b></div>
+      <div><span>Freelance:</span><b class="available">Available</b></div>
+      <div><span>Address:</span><b>Dhaka, Bangladesh</b></div>
+    </div>
+
+    <section class="side-section">
+      <h4>Languages</h4>
+      <div class="meter"><div class="meter-label"><span>Bangla</span><span>100%</span></div><i style="--value:100%"></i></div>
+      <div class="meter"><div class="meter-label"><span>English</span><span>80%</span></div><i style="--value:80%"></i></div>
+      <div class="meter"><div class="meter-label"><span>Spanish</span><span>60%</span></div><i style="--value:60%"></i></div>
+    </section>
+
+    <section class="side-section">
+      <h4>Skills</h4>
+      <div class="meter"><div class="meter-label"><span>Html</span><span>90%</span></div><i style="--value:90%"></i></div>
+      <div class="meter"><div class="meter-label"><span>CSS</span><span>85%</span></div><i style="--value:85%"></i></div>
+      <div class="meter"><div class="meter-label"><span>JS</span><span>80%</span></div><i style="--value:80%"></i></div>
+      <div class="meter"><div class="meter-label"><span>PHP</span><span>75%</span></div><i style="--value:75%"></i></div>
+      <div class="meter"><div class="meter-label"><span>WordPress</span><span>85%</span></div><i style="--value:85%"></i></div>
+    </section>
+
+    <section class="side-section extra">
+      <h4>Extra Skills</h4>
+      <p>⊞ &nbsp; Bootstrap, Materialize</p>
+      <p>⊞ &nbsp; Stylus, Sass, Less</p>
+      <p>⊞ &nbsp; Gulp, Webpack, Grunt</p>
+      <p>⊞ &nbsp; GIT Knowledge</p>
+    </section>
+  </aside>
+
+  <main class="main-content">
+    <section class="hero" id="home">
+      <span class="shape circle one"></span><span class="shape circle two"></span>
+      <span class="shape square one"></span><span class="shape square two"></span>
+      <span class="shape triangle"></span>
+      <div class="hero-copy">
+        <h1>Doctor neurologists<br>in OHSU Hospital</h1>
+        <p>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing<br class="desktop">
+          Elit. Et, Volutpat Feugiat Placerat Lobortis. Natoque<br class="desktop">
+          Rutrum Semper Sed Suspendisse Nunc Lectus.</p>
+        <a class="hire-btn" href="#contact">HIRE ME <span>→</span></a>
+      </div>
+      <img class="hero-doctor" src="/doctor-portrait.png" alt="Doctor">   
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-heading">
+        <h2>My Services</h2>
+        <p>Amet Minim Mollit Non Deserunt Ullamco Est Sit Aliqua Dolor<br>
+          Do Amet Sint. Velit Officia Consequat Duis Enim Velit Mollit.<br>
+          Lorem Ipsum</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon">⌨</div><h3>Web Development</h3><p>Blog, E-Commerce</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">▧</div><h3>UI/UX Design</h3><p>Mobile App, Website Design</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">♙</div><h3>Sound Design</h3><p>Voice Over, Beat Making</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">▤</div><h3>Game Design</h3><p>Character Design, Props &amp; Objects</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">♧</div><h3>Photography</h3><p>Portrait, Product Photography</p>
+        </article>
+        <article class="service-card">
+          <h3>Advertising</h3><p class="ad-copy">Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit. Vitae Nulla Diam In Ac Dictum A Urna Viverra Morbi.</p>
+          <a href="#contact" class="order-link">ORDER NOW ›</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Let's work together</h2>
+      <p>Have a project in mind? Get in touch.</p>
+      <a class="hire-btn" href="mailto:hello@example.com">CONTACT ME →</a>
+    </section>
+  </main>
+
+  <nav class="right-nav">
+
+    <button class="theme-toggle" id="themeToggle" title="Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <a href="#home" class="nav-item active" data-tooltip="Home">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="#services" class="nav-item" data-tooltip="Services">
+        <i class="fa-solid fa-file-code"></i>
+    </a>
+
+    <a href="#education" class="nav-item" data-tooltip="Education">
+        <i class="fa-solid fa-user-graduate"></i>
+    </a>
+
+    <a href="#portfolio" class="nav-item" data-tooltip="Portfolio">
+        <i class="fa-solid fa-briefcase"></i>
+    </a>
+
+    <a href="#contact" class="nav-item" data-tooltip="Contact">
+        <i class="fa-solid fa-message"></i>
+    </a>
+
+</nav>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
