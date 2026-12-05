@@ -1,22 +1,22 @@
 console.log("train.js is running...");
 
-// function countLetter(letter, word) {
+function countLetter(letter, word) {
 
 
-//     let count = 0;
+    let count = 0;
 
-//     for (let i = 0; i < word.length; i++) {
-//         if (word[i] === letter) {
-//             count++;
-//         }
-//     }
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] === letter) {
+            count++;
+        }
+    }
 
-//     console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);    
+    console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);    
 
-//     return count;
-// }
+    return count;
+}
 
-// console.log(countLetter("e", "engineer")); // 3
+console.log(countLetter("e", "engineer")); // 3
 
 console.log("Jack Ma: maslahatlari");
 

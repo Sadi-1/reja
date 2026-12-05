@@ -38,7 +38,7 @@ app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4 routing code
-app.get("/hello", function (req, res) {
+app.get("/", function (req, res) {
   res.end(`<h1>Hello World</h1>`);
 });
 
@@ -50,6 +50,13 @@ app.get("/gift", (req, res) => {
   res.render(`gift`, {
     title: "Gift Page",
     message: "Welcome to the Gift Page!",
+  });
+});
+
+app.get("/reja", (req, res) => {
+  res.render("reja", {
+    title: "Reja Page",
+    message: "Welcome to the Reja Page!",
   });
 });
 
