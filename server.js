@@ -1,67 +1,26 @@
-console.log("Server is running...");
-
+require("dotenv").config();
 const http = require("http");
-const express = require("express");
-const path = require("path");
-const fs = require("fs");
+const { MongoClient } = require("mongodb");
+const app = require("./app");
 
-const app = express();
+const client = new MongoClient(
+  "mongodb+srv://saydullomashirapov_db_user:cIrXy66LvlxXaCUP@cluster0.yyafv34.mongodb.net/Reja"
+);
 
-app.use(express.static(path.join(__dirname, "public")));
+async function start() {
+  try {
+    await client.connect();
+    console.log("You successfully connected to MongoDB!");
 
-let user;
-fs.readFile("database/user.json", "utf-8", (err, data) => {
-  if (err) {
-    console.log("Error reading user data:", err);
-  } else {
-    user = JSON.parse(data);
+    const server = http.createServer(app);
+    const PORT = 3000;
+    server.listen(PORT, () => {
+      console.log(`Server is running on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.dir(err);
   }
-});
+}
 
-// app.get('/', (req, res) => {
-//   res.send('Hello, World!');
-// });
+start();
 
-// app.listen(port, () => {
-//   console.log(`Server is listening on http://localhost:${port}`);
-// });
-
-// 1 kirish code
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-// 2 Session code
-
-// 3 view engine code
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-// 4 routing code
-app.get("/", function (req, res) {
-  res.end(`<h1>Hello World</h1>`);
-});
-
-app.get("/author", (req, res) => {
-  res.render("author", { user: user });
-});
-
-app.get("/gift", (req, res) => {
-  res.render(`gift`, {
-    title: "Gift Page",
-    message: "Welcome to the Gift Page!",
-  });
-});
-
-app.get("/reja", (req, res) => {
-  res.render("reja", {
-    title: "Reja Page",
-    message: "Welcome to the Reja Page!",
-  });
-});
-
-const server = http.createServer(app);
-let PORT = 3000;
-server.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
