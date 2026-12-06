@@ -4,7 +4,6 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 
-
 const app = express();
 
 app.use(express.static(path.join(__dirname, "public")));
@@ -27,7 +26,7 @@ fs.readFile("database/user.json", "utf-8", (err, data) => {
 // });
 
 // MongoDb connection code
-// const db = require("./server").db();
+const db = require("./server").db("reja"); // Use the database name you want
 
 // 1 kirish code
 
@@ -35,14 +34,39 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // 2 Session code
-
 // 3 view engine code
 app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4 routing code
+
+app.post("/create-item"),
+  (req, res) => {
+    console.log("user entred /create-item");
+    const new_reja = req.body.reja;
+    db.collection("plans").insertOne({ reja: new_reja }, (err, result) => {
+      if (err) {
+        console.log(err);
+        res.end("Error inserting new plan into the database");
+      } else {
+        console.log("New plan inserted:");
+      }
+    });
+  };
+
 app.get("/", function (req, res) {
-  res.end(`<h1>Hello World</h1>`);
+  console.log("user entered /");
+  db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+      if (err) {
+        console.log(err);
+        res.end("Error fetching plans from the database");
+      } else {
+        console.log(data);
+        res.render("reja", { items: data });
+      }
+    });
 });
 
 app.get("/author", (req, res) => {
@@ -57,10 +81,16 @@ app.get("/gift", (req, res) => {
 });
 
 app.get("/reja", (req, res) => {
-  res.render("reja", {
-    title: "Reja Page",
-    message: "Welcome to the Reja Page!",
-  });
+  db.collection("plans")
+    .find()
+    .toArray((err, data) => {
+      if (err) {
+        console.log(err);
+        res.end("Error fetching plans");
+      } else {
+        res.render("reja", { items: data });
+      }
+    });
 });
 
 module.exports = app;

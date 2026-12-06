@@ -1,26 +1,27 @@
+
+
 require("dotenv").config();
 const http = require("http");
 const { MongoClient } = require("mongodb");
-const app = require("./app");
 
-const client = new MongoClient(
-  "mongodb+srv://saydullomashirapov_db_user:cIrXy66LvlxXaCUP@cluster0.yyafv34.mongodb.net/Reja"
+const client = new MongoClient("mongodb+srv://saydullomashirapov_db_user:cIrXy66LvlxXaCUP@cluster0.yyafv34.mongodb.net/Reja/"
 );
 
 async function start() {
   try {
     await client.connect();
-    console.log("You successfully connected to MongoDB!");
+    console.log("MongoDB connection succeed");
+    module.exports = client;
 
+    const app = require("./app");
     const server = http.createServer(app);
     const PORT = 3000;
     server.listen(PORT, () => {
-      console.log(`Server is running on http://localhost:${PORT}`);
+      console.log(`The server is running successfully on port: ${PORT}`);
     });
   } catch (err) {
-    console.dir(err);
+    console.log("ERROR on connection MongoDB", err);
   }
 }
 
 start();
-
