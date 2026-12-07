@@ -1,81 +1,94 @@
 console.log("train.js is running...");
 
-function countLetter(letter, word) {
+// function countLetter(letter, word) {
 
 
+//     let count = 0;
+
+//     for (let i = 0; i < word.length; i++) {
+//         if (word[i] === letter) {
+//             count++;
+//         }
+//     }
+
+//     console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);    
+
+//     return count;
+// }
+
+function countDigits(str) {
     let count = 0;
 
-    for (let i = 0; i < word.length; i++) {
-        if (word[i] === letter) {
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] >= '0' && str[i] <= '9') {
             count++;
         }
     }
 
-    console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);    
-
     return count;
 }
 
-console.log(countLetter("e", "engineer")); // 3
+console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
+// console.log(countLetter("e", "engineer")); // 3
 
-console.log("Jack Ma: maslahatlari");
+// console.log("Jack Ma: maslahatlari");
 
-const List = [
-    "yaxshi talaba bo'ling", // 0-20
-    "to'g'ri boshliq tanlang va ko'proq xato qiling", // 20-30
-    "o'zingizga ishlashingizni boshlang", // 30-40
-    "siz kuchli bo'lgan narsalarni qiling", // 40-50
-    "yoshlarga investitsiya qiling", // 50-60
-    "endi dam oling, foydasi yo'q endi" // 60
-];
+// const List = [
+//     "yaxshi talaba bo'ling", // 0-20
+//     "to'g'ri boshliq tanlang va ko'proq xato qiling", // 20-30
+//     "o'zingizga ishlashingizni boshlang", // 30-40
+//     "siz kuchli bo'lgan narsalarni qiling", // 40-50
+//     "yoshlarga investitsiya qiling", // 50-60
+//     "endi dam oling, foydasi yo'q endi" // 60
+// ];
 
-// Callback function
-function maslahatBering(a, callback) {
-    if (typeof a !== 'number') callback("Insert a number", null);
-    else if (a <= 20) callback(null, List[0]);
-    else if (a > 20 && a <= 30) callback(null, List[1]);
-    else if (a > 30 && a <= 40) callback(null, List[2]);
-    else if (a > 40 && a <= 50) callback(null, List[3]);
-    else if (a > 50 && a <= 60) callback(null, List[4]);
-    else { 
-        setTimeout(() => {
-            callback(null, List[5]);
-        }, 5000);
+// // Callback function
+// function maslahatBering(a, callback) {
+//     if (typeof a !== 'number') callback("Insert a number", null);
+//     else if (a <= 20) callback(null, List[0]);
+//     else if (a > 20 && a <= 30) callback(null, List[1]);
+//     else if (a > 30 && a <= 40) callback(null, List[2]);
+//     else if (a > 40 && a <= 50) callback(null, List[3]);
+//     else if (a > 50 && a <= 60) callback(null, List[4]);
+//     else { 
+//         setTimeout(() => {
+//             callback(null, List[5]);
+//         }, 5000);
         
-    }
+//     }
 
-}
+// }
 
-console.log("Passed here 0");
-maslahatBering(61, (err, data) => {
-    if (err) console.log('ERROR:', err);
-    console.log('Maslahat:', data);
-});
+// console.log("Passed here 0");
+// maslahatBering(61, (err, data) => {
+//     if (err) console.log('ERROR:', err);
+//     console.log('Maslahat:', data);
+// });
 
-console.log("Passed here 1");
+// console.log("Passed here 1");
 
 
 // async function
-async function maslahatBering(a) {
-    if (typeof a !== 'number') throw new Error("Insert a number");
-    else if (a <= 20) return  List[0];
-    else if (a > 20 && a <= 30) return List[1];
-    else if (a > 30 && a <= 40) return List[2];
-    else if (a > 40 && a <= 50) return List[3];
-    else if (a > 50 && a <= 60) return List[4];
-    else { 
-        return new Promise((resolve, reject) => {
-            setInterval(() => {
-                resolve(List[5]);
-            }, 1000);   
-        });
-        // setTimeout(() => {
-        //     callback(null, List[5]);
-        // }, 5000);
+// async function maslahatBering(a) {
+//     if (typeof a !== 'number') throw new Error("Insert a number");
+//     else if (a <= 20) return  List[0];
+//     else if (a > 20 && a <= 30) return List[1];
+//     else if (a > 30 && a <= 40) return List[2];
+//     else if (a > 40 && a <= 50) return List[3];
+//     else if (a > 50 && a <= 60) return List[4];
+//     else { 
+//         return new Promise((resolve, reject) => {
+//             setInterval(() => {
+//                 resolve(List[5]);
+//             }, 1000);   
+//         });
+//         // setTimeout(() => {
+//         //     callback(null, List[5]);
+//         // }, 5000);
 
-    }
+//     }
 
-}
+// }
 
 // then/catch 
 // console.log("Passed here 2");
@@ -86,22 +99,22 @@ async function maslahatBering(a) {
 // console.log("Passed here 3");
 
 // asnc/await
- async function run() {
-//     try {
-//         let data = await maslahatBering(61);
+//  async function run() {
+// //     try {
+// //         let data = await maslahatBering(61);
+// //         console.log('Maslahat:', data);
+//         data = await maslahatBering(65);
 //         console.log('Maslahat:', data);
-        data = await maslahatBering(65);
-        console.log('Maslahat:', data);
-//        data = await maslahatBering(35);
-//     console.log('Maslahat:', data);
-//         data = await maslahatBering(45);
-//         console.log('Maslahat:', data);
-//         data = await maslahatBering(55);
-//         console.log('Maslahat:', data);
-//         data = await maslahatBering(15);
-//         console.log('Maslahat:', data);
-//     } catch (err) {
-//         console.log('ERROR:', err);
-//     }
- }
- run();
+// //        data = await maslahatBering(35);
+// //     console.log('Maslahat:', data);
+// //         data = await maslahatBering(45);
+// //         console.log('Maslahat:', data);
+// //         data = await maslahatBering(55);
+// //         console.log('Maslahat:', data);
+// //         data = await maslahatBering(15);
+// //         console.log('Maslahat:', data);
+// //     } catch (err) {
+// //         console.log('ERROR:', err);
+// //     }
+//  }
+//  run();
