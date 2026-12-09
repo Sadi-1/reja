@@ -29,18 +29,29 @@ function renderTasks() {
             renderTasks();
         });
 
+        
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "O’zgartirish";
+        editBtn.className = "edit-btn";
+        editBtn.addEventListener("click", () => editTask(index));
+
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "O'chirish";
         deleteBtn.className = "delete-btn";
 
         deleteBtn.addEventListener("click", () => {
+            alert("Siz delete tugmasin bosdingiz!"); 
             tasks.splice(index, 1);
             saveTasks();
             renderTasks();
         });
-
-        li.append(span, deleteBtn);
+       
+    
+        const btnBox = document.createElement("div");
+        btnBox.append(editBtn, deleteBtn);   // O’zgartirish oldin, O’chirish keyin
+        li.append(span, btnBox);
         taskList.appendChild(li);
+
     });
 }
 
@@ -81,6 +92,22 @@ deleteAll.addEventListener("click", () => {
         renderTasks();
     }
 });
+
+
+  function editTask(index) {
+    const yangi = prompt("Rejani o’zgartiring:", tasks[index].text);
+  
+    if (yangi === null) return;
+
+    if (!/[\p{L}\p{N}]/u.test(yangi))
+        {alert("Bo'sh string yozish mumkin emas!");
+     return;
+    }
+
+    tasks[index].text = yangi.trim();
+    saveTasks();
+    renderTasks();
+  }
 
 renderTasks();
 
