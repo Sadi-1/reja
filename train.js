@@ -29,17 +29,61 @@ console.log("train.js is running...");
 // }
 
 //MITASK-C
-function checkContent(str1, str2) {
-    if (str1.length !== str2.length) {
-        return false;
+// function checkContent(str1, str2) {
+//     if (str1.length !== str2.length) {
+//         return false;
+//     }
+
+//     return str1.split("").sort().join("") ===
+//            str2.split("").sort().join("");
+// }
+
+// console.log(checkContent("mitgroup", "gmtiprou")); // true
+// console.log(checkContent("hello", "world"));      // false
+
+
+class Shop {
+    constructor(non, lagmon, cola) {
+      this.non = non;
+      this.lagmon = lagmon;
+      this.cola = cola;
     }
+  
+    qoldiq() {
+      console.log(
+        `Hozir ${new Date().toLocaleTimeString()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`
+      );
+    }
+  
+    sotish(mahsulot, soni) {
+      if (this[mahsulot] !== undefined && this[mahsulot] >= soni) {
+        this[mahsulot] -= soni;
+        console.log(
+          `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} sotildi!`
+        );
+      } else {
+        console.log("Mahsulot yetarli emas yoki bunday mahsulot mavjud emas!");
+      }
+    }
+  
+    qabul(mahsulot, soni) {
+      if (this[mahsulot] !== undefined) {
+        this[mahsulot] += soni;
+        console.log(
+          `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} qabul qilindi!`
+        );
+      } else {
+        console.log("Bunday mahsulot mavjud emas!");
+      }
+    }
+  }
 
-    return str1.split("").sort().join("") ===
-           str2.split("").sort().join("");
-}
-
-console.log(checkContent("mitgroup", "gmtiprou")); // true
-console.log(checkContent("hello", "world"));      // false
+  const shop = new Shop(4, 5, 2);
+  
+  shop.qoldiq();
+  shop.sotish("non", 1);
+  shop.qabul("cola", 3);
+  
 
 //console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
 // console.log(countLetter("e", "engineer")); // 3

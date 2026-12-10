@@ -40,10 +40,11 @@ function renderTasks() {
         deleteBtn.className = "delete-btn";
 
         deleteBtn.addEventListener("click", () => {
-            alert("Siz delete tugmasin bosdingiz!"); 
+            if (confirm("Rostdan ham o'chirmoqchimisiz?")) {
             tasks.splice(index, 1);
             saveTasks();
             renderTasks();
+            }
         });
        
     
