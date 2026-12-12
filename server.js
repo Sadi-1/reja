@@ -15,7 +15,7 @@ async function start() {
 
     const app = require("./app");
     const server = http.createServer(app);
-    const PORT = 3000;
+    const PORT = 3011;
     server.listen(PORT, () => {
       console.log(`The server is running successfully on port: ${PORT}`);
     });
