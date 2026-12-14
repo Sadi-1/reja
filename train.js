@@ -2,7 +2,6 @@ console.log("train.js is running...");
 
 // function countLetter(letter, word) {
 
-
 //     let count = 0;
 
 //     for (let i = 0; i < word.length; i++) {
@@ -11,7 +10,7 @@ console.log("train.js is running...");
 //         }
 //     }
 
-//     console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);    
+//     console.log(`The letter "${letter}" appears ${count} times in the word "${word}".`);
 
 //     return count;
 // }
@@ -41,49 +40,54 @@ console.log("train.js is running...");
 // console.log(checkContent("mitgroup", "gmtiprou")); // true
 // console.log(checkContent("hello", "world"));      // false
 
+// class Shop {
+//     constructor(non, lagmon, cola) {
+//       this.non = non;
+//       this.lagmon = lagmon;
+//       this.cola = cola;
+//     }
 
-class Shop {
-    constructor(non, lagmon, cola) {
-      this.non = non;
-      this.lagmon = lagmon;
-      this.cola = cola;
-    }
-  
-    qoldiq() {
-      console.log(
-        `Hozir ${new Date().toLocaleTimeString()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`
-      );
-    }
-  
-    sotish(mahsulot, soni) {
-      if (this[mahsulot] !== undefined && this[mahsulot] >= soni) {
-        this[mahsulot] -= soni;
-        console.log(
-          `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} sotildi!`
-        );
-      } else {
-        console.log("Mahsulot yetarli emas yoki bunday mahsulot mavjud emas!");
-      }
-    }
-  
-    qabul(mahsulot, soni) {
-      if (this[mahsulot] !== undefined) {
-        this[mahsulot] += soni;
-        console.log(
-          `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} qabul qilindi!`
-        );
-      } else {
-        console.log("Bunday mahsulot mavjud emas!");
-      }
-    }
-  }
+//     qoldiq() {
+//       console.log(
+//         `Hozir ${new Date().toLocaleTimeString()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`
+//       );
+//     }
 
-  const shop = new Shop(4, 5, 2);
-  
-  shop.qoldiq();
-  shop.sotish("non", 1);
-  shop.qabul("cola", 3);
-  
+//     sotish(mahsulot, soni) {
+//       if (this[mahsulot] !== undefined && this[mahsulot] >= soni) {
+//         this[mahsulot] -= soni;
+//         console.log(
+//           `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} sotildi!`
+//         );
+//       } else {
+//         console.log("Mahsulot yetarli emas yoki bunday mahsulot mavjud emas!");
+//       }
+//     }
+
+//     qabul(mahsulot, soni) {
+//       if (this[mahsulot] !== undefined) {
+//         this[mahsulot] += soni;
+//         console.log(
+//           `Hozir ${new Date().toLocaleTimeString()} da ${soni}ta ${mahsulot} qabul qilindi!`
+//         );
+//       } else {
+//         console.log("Bunday mahsulot mavjud emas!");
+//       }
+//     }
+//   }
+
+//   const shop = new Shop(4, 5, 2);
+
+//   shop.qoldiq();
+//   shop.sotish("non", 1);
+//   shop.qabul("cola", 3);
+
+//E-TASK
+function getReverse(str) {
+  return str.split("").reverse().join("");
+}
+
+console.log(getReverse("hello"));
 
 //console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
 // console.log(countLetter("e", "engineer")); // 3
@@ -107,11 +111,11 @@ class Shop {
 //     else if (a > 30 && a <= 40) callback(null, List[2]);
 //     else if (a > 40 && a <= 50) callback(null, List[3]);
 //     else if (a > 50 && a <= 60) callback(null, List[4]);
-//     else { 
+//     else {
 //         setTimeout(() => {
 //             callback(null, List[5]);
 //         }, 5000);
-        
+
 //     }
 
 // }
@@ -124,7 +128,6 @@ class Shop {
 
 // console.log("Passed here 1");
 
-
 // async function
 // async function maslahatBering(a) {
 //     if (typeof a !== 'number') throw new Error("Insert a number");
@@ -133,11 +136,11 @@ class Shop {
 //     else if (a > 30 && a <= 40) return List[2];
 //     else if (a > 40 && a <= 50) return List[3];
 //     else if (a > 50 && a <= 60) return List[4];
-//     else { 
+//     else {
 //         return new Promise((resolve, reject) => {
 //             setInterval(() => {
 //                 resolve(List[5]);
-//             }, 1000);   
+//             }, 1000);
 //         });
 //         // setTimeout(() => {
 //         //     callback(null, List[5]);
@@ -147,7 +150,7 @@ class Shop {
 
 // }
 
-// then/catch 
+// then/catch
 // console.log("Passed here 2");
 // maslahatBering(61)
 //     .then(data => console.log('Maslahat:', data))
