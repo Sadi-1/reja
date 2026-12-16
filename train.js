@@ -83,11 +83,28 @@ console.log("train.js is running...");
 //   shop.qabul("cola", 3);
 
 //E-TASK
-function getReverse(str) {
-  return str.split("").reverse().join("");
+// function getReverse(str) {
+//   return str.split("").reverse().join("");
+// }
+
+// console.log(getReverse("hello"));
+
+//F-TASK
+function findDoublers(str) {
+  for (let i = 0; i < str.length; i++) {
+      if (str[i] !== str[i + 1] && str.slice(0, i).includes(str[i])) {
+          return true;
+      }
+  }
+  return false;
 }
 
-console.log(getReverse("hello"));
+console.log(findDoublers("hello")); // true
+console.log(findDoublers("world")); // false
+console.log(findDoublers("apple")); // true
+console.log(findDoublers("abcda")); // true
+
+
 
 //console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
 // console.log(countLetter("e", "engineer")); // 3
