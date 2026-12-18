@@ -90,20 +90,39 @@ console.log("train.js is running...");
 // console.log(getReverse("hello"));
 
 //F-TASK
-function findDoublers(str) {
+// function findDoublers(str) {
+//   for (let i = 0; i < str.length; i++) {
+//       if (str[i] !== str[i + 1] && str.slice(0, i).includes(str[i])) {
+//           return true;
+//       }
+//   }
+//   return false;
+// }
+
+// console.log(findDoublers("hello")); // true
+// console.log(findDoublers("world")); // false
+// console.log(findDoublers("apple")); // true
+// console.log(findDoublers("abcda")); // true
+
+//MITASK-K
+
+
+function countVowels(str) {
+  let count = 0;
+  let vowels = "aeiou";
+
   for (let i = 0; i < str.length; i++) {
-      if (str[i] !== str[i + 1] && str.slice(0, i).includes(str[i])) {
-          return true;
+      if (vowels.includes(str[i].toLowerCase())) {
+          count++;
       }
   }
-  return false;
+
+  return count;
 }
 
-console.log(findDoublers("hello")); // true
-console.log(findDoublers("world")); // false
-console.log(findDoublers("apple")); // true
-console.log(findDoublers("abcda")); // true
-
+console.log(countVowels("STRING")); // 1
+console.log(countVowels("hello"));  // 2
+console.log(countVowels("javascript")); // 3
 
 
 //console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
