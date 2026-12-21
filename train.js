@@ -107,22 +107,34 @@ console.log("train.js is running...");
 //MITASK-K
 
 
-function countVowels(str) {
-  let count = 0;
-  let vowels = "aeiou";
+// function countVowels(str) {
+//   let count = 0;
+//   let vowels = "aeiou";
 
-  for (let i = 0; i < str.length; i++) {
-      if (vowels.includes(str[i].toLowerCase())) {
-          count++;
-      }
-  }
+//   for (let i = 0; i < str.length; i++) {
+//       if (vowels.includes(str[i].toLowerCase())) {
+//           count++;
+//       }
+//   }
 
-  return count;
+//   return count;
+// }
+
+// console.log(countVowels("STRING")); // 1
+// console.log(countVowels("hello"));  // 2
+// console.log(countVowels("javascript")); // 3
+
+
+// MITASK-L
+
+function reverseSentence(str) {
+  return str
+      .split(" ")
+      .map(word => word.split("").reverse().join(""))
+      .join(" ");
 }
 
-console.log(countVowels("STRING")); // 1
-console.log(countVowels("hello"));  // 2
-console.log(countVowels("javascript")); // 3
+console.log(reverseSentence("we like coding!"));
 
 
 //console.log(countDigits("ad2a54y79wet0sfgb9")); // 7rsrs
